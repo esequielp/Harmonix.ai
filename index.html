@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Google AI Studio App</title>
+    <script>
+      window.global = new Proxy(window, {
+        set: function(target, property, value) {
+          if (property === 'fetch') {
+            return true; 
+          }
+          target[property] = value;
+          return true;
+        },
+        get: function(target, property) {
+          if (property === 'global') return window.global;
+          return target[property];
+        }
+      });
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
